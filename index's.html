@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Digital Library</title>
+    <style>
+        /* Modern, Welcoming & Clean Design */
+        :root {
+            --primary: #4facfe;
+            --accent: #ff6b6b;
+            --success: #1dd1a1;
+            --dark: #2d3436;
+            --light: #f0f8ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Banner - Very Welcoming */
+        .welcome-banner {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            animation: gentle-pulse 15s infinite ease-in-out;
+        }
+
+        @keyframes gentle-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .welcome-banner h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .welcome-banner p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Search Bar */
+        .search-container {
+            text-align: center;
+            margin: -50px auto 40px;
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 18px 24px 18px 60px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-container input:focus {
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .search-container::before {
+            content: "🔍";
+            position: absolute;
+            left: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            color: #777;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 0 20px 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .category-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Book Grid */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 28px;
+            padding: 20px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .book-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .book-card h3 {
+            font-size: 1.35rem;
+            margin: 0 0 8px 0;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .book-card p {
+            font-size: 0.95rem;
+            color: #636e72;
+            margin-bottom: 18px;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .btn-read {
+            background-color: var(--success);
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-read:hover {
+            background-color: #10b981;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+            font-size: 0.95rem;
+            margin-top: 60px;
+        }
+
+        /* Responsive Improvements */
+        @media (max-width: 768px) {
+            .welcome-banner h1 {
+                font-size: 2.3rem;
+            }
+            nav {
+                padding: 1rem 5%;
+            }
+            .book-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">📚 My Library</div>
+        <div>
+            <a href="#">Home</a>
+            <a href="#">My Books</a>
+            <a href="#">Categories</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <!-- Welcoming Hero -->
+    <header class="welcome-banner">
+        <h1>Welcome to Your Personal Library!</h1>
+        <p>Discover knowledge, grow your skills, and achieve your goals — one book at a time.</p>
+    </header>
+
+    <!-- Search -->
+    <div class="search-container">
+        <input type="text" id="searchBar" onkeyup="filterBooks()" placeholder="Search by title or topic...">
+    </div>
+
+    <!-- Categories -->
+    <div class="category-filters" id="categoryFilters">
+        <button class="category-btn active" data-category="all">All Books</button>
+        <button class="category-btn" data-category="programming">Programming</button>
+        <button class="category-btn" data-category="math">Mathematics</button>
+        <button class="category-btn" data-category="agriculture">Agriculture</button>
+        <button class="category-btn" data-category="ict">ICT &amp; Tech</button>
+    </div>
+
+    <!-- Book Grid -->
+    <main class="book-grid" id="bookList">
+
+        <div class="book-card" data-category="programming" data-title="30 Days of Python">
+            <div class="book-info">
+                <h3>30 Days of Python</h3>
+                <p>Coding on Mobile • Beginner Friendly</p>
+                <a href="#" class="btn-read">Read Now</a>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="math" data-title="MSCE Mathematics">
+            <div class="book-info">
+                <h3>MSCE Mathematics</h3>
+                <p>Algebra &amp; Quadratic Equations</p>
+                <a href="#" class="btn-read">Read Now</a>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="agriculture" data-title="Poultry Farming">
+            <div class="book-info">
+                <h3>Poultry Farming</h3>
+                <p>Chicken Feed Production Guide</p>
+                <a href="#" class="btn-read">Read Now</a>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="ict" data-title="ICT Networking">
+            <div class="book-info">
+                <h3>ICT Networking</h3>
+                <p>Computer Studies &amp; Fundamentals</p>
+                <a href="#" class="btn-read">Read Now</a>
+            </div>
+        </div>
+
+        <!-- Add more books easily -->
+        <div class="book-card" data-category="programming" data-title="JavaScript Essentials">
+            <div class="book-info">
+                <h3>JavaScript Essentials</h3>
+                <p>Build Interactive Web Apps</p>
+                <a href="#" class="btn-read">Read Now</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Your Digital Library • Made with ❤️ for lifelong learners</p>
+    </footer>
+
+    <script>
+        // Enhanced Search + Category Filter
+        function filterBooks() {
+            const input = document.getElementById('searchBar').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.book-card');
+            const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+
+            cards.forEach(card => {
+                const title = card.dataset.title.toLowerCase();
+                const category = card.dataset.category;
+
+                const matchesSearch = title.includes(input);
+                const matchesCategory = activeCategory === 'all' || category === activeCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Category Button Logic
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active from all
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                // Add to clicked
+                btn.classList.add('active');
+                // Re-filter
+                filterBooks();
+            });
+        });
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.getElementById('searchBar') !== document.activeElement) {
+                e.preventDefault();
+                document.getElementById('searchBar').focus();
+            }
+        });
+    </script>
+
+</body>
+</html>
